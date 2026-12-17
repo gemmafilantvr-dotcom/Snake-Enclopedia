@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ensiklopedia Ular</title>
+<meta name="claude:search" content="Ensiklopedia ular berbahasa Indonesia untuk belajar. Cari dan saring jenis ular menurut tingkat bahaya dan habitat, lihat famili, nama ilmiah, warna, makanan, umur, dan perkiraan harga, atau tanya Claude tentang jenis lain.">
+<style>
+:root{color-scheme:light;--bg:#f4f7f2;--c:#fff;--t:#17251b;--m:#5b6b5f;--l:#d8e2d6;--a:#1f7a46;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101712;--c:#1a241d;--t:#e8f0e9;--m:#9db0a2;--l:#2d3b31;--a:#58c585}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101712;--c:#1a241d;--t:#e8f0e9;--m:#9db0a2;--l:#2d3b31;--a:#58c585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}h1{margin:0;font-size:24px}small,.m{color:var(--m)}
+input,select,button{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px;background:var(--c);color:var(--t);max-width:100%}
+input{width:100%}.r{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.r>select{flex:1}
+button.on{background:var(--a);color:var(--bg);border-color:var(--a)}
+details{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:10px 12px;margin:8px 0}summary{cursor:pointer}
+.b{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:0 8px}
+.d2{color:#d64541}.d1{color:#c47d0e}.d0{color:var(--a)}dl{margin:8px 0 0}dt{font-weight:600}dd{margin:0 0 6px}
+</style></head><body><main>
+<div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><h1>🐍 Ensiklopedia Ular</h1><input id="q" type="search" placeholder="🔍 Cari…" aria-label="Cari ular" style="width:42%"></div>
+<p class="m">Di dunia ada lebih dari 4.000 jenis ular. Di sini ada jenis-jenis penting; jenis lain bisa dicari lewat tab “Cari jenis lain”.</p>
+<div class="r" id="tabs"></div>
+<section id="s0">
+<div class="r"><select id="fd"><option value="">Semua tingkat bahaya</option><option value="2">Berbisa & berbahaya</option><option value="1">Waspada</option><option value="0">Tidak berbahaya</option></select>
+<select id="fh"><option value="">Semua habitat</option><option value="rumah">Sekitar rumah</option><option value="sawah">Sawah/kebun</option><option value="hutan">Hutan</option><option value="air">Air/laut</option><option value="gurun">Gurun/sabana</option></select>
+<select id="cur"><option value="IDR">Rupiah</option><option value="USD">Dolar AS</option><option value="MYR">Ringgit</option></select></div>
+<small id="n"></small><div id="list"></div>
+<p><small>Harga adalah perkiraan kasar untuk hewan hasil penangkaran, tidak dicek ke pasar; kurs juga perkiraan. Aturan satwa dilindungi bisa berubah, cek ke BKSDA.</small></p>
+</section>
+<section id="s1" hidden></section>
+<section id="s2" hidden>
+<p>Ketik nama ular apa saja, lalu Claude akan menjelaskannya. Jawaban AI bisa salah, jadi cocokkan dengan sumber tepercaya (misalnya The Reptile Database).</p>
+<input id="ask" placeholder="Contoh: Gaboon viper">
+<div class="r"><button id="go">Cari info</button></div><div id="ans"></div>
+</section>
+<section id="s4" hidden></section>
+<section id="s3" hidden>
+<details open><summary><b>Penanganan medis</b></summary><p>Antibisa (SABU) adalah pengobatan utama dan diberikan oleh tenaga medis sesuai gejala. Beri tahu petugas waktu dan lokasi gigitan serta ciri ularnya. Foto hanya dari jarak aman. Darurat: 119.</p><p>Tanda bahaya: kelopak mata turun, sulit menelan atau bernapas, gusi berdarah, bengkak yang meluas. Jangan menunggu tanda ini untuk pergi ke IGD.</p></details>
+<details open><summary><b>Kalau digigit ular</b></summary><p>Anggap berbahaya. Tetap tenang, jauhi ularnya, jangan banyak bergerak. Buat bagian yang digigit diam (pakai bidai), lepas cincin atau gelang, lalu segera ke IGD atau telepon 119.</p><p><b>Jangan</b> disayat, disedot, diikat kencang, diberi es, atau diobati ramuan.</p></details>
+<details><summary><b>Kalau ular masuk rumah</b></summary><p>Jangan ditangkap sendiri. Jauhkan anak dan hewan peliharaan, awasi dari jauh, lalu panggil pemadam kebakaran atau penangkap ular.</p></details>
+<details><summary><b>Mencegah ular datang</b></summary><p>Kendalikan tikus, rapikan tumpukan kayu, batu, dan sampah, pangkas semak, tutup celah pintu dan saluran air.</p><p>Di kebun pakai sepatu bot, bawa senter saat malam, dan jangan memasukkan tangan ke lubang. Garam tidak bisa diandalkan untuk mengusir ular.</p></details>
+<p class="d2">Warna dan bentuk kepala tidak bisa dipakai sebagai patokan pasti berbisa atau tidaknya ular.</p>
+</section>
+</main>
+<script>
+const F={E:"Elapidae (kobra & kerabat)",V:"Viperidae (beludak)",C:"Colubridae",P:"Pythonidae (sanca)",B:"Boidae (boa)",H:"Homalopsidae (ular air)",T:"Typhlopidae (ular buta)",X:"Xenopeltidae",Y:"Cylindrophiidae",A:"Acrochordidae (ular karung)",R:"Pareidae (pemakan siput)"};
+// nama|ilmiah|famili|bahaya|habitat|wilayah|warna|makanan|umur(th)|panjang maks|harga rb rupiah|fakta
+const D=`King kobra|Ophiophagus hannah|E|2|hutan|India–Asia Tenggara|cokelat, zaitun, hitam, bergaris pucat|terutama ular lain|±20|5,5 m||Ular berbisa terpanjang; induknya membuat sarang
+Kobra Jawa|Naja sputatrix|E|2|rumah sawah|Jawa, Bali, Nusa Tenggara|hitam, cokelat, keperakan|tikus, katak, ular|±20|1,5 m||Bisa menyemburkan bisa ke arah mata
+Kobra Sumatra|Naja sumatrana|E|2|rumah sawah hutan|Sumatra, Kalimantan, Malaysia|hitam, cokelat, kuning (di Thailand)|tikus, katak, kadal|±20|1,5 m||Termasuk kobra penyembur
+Weling|Bungarus candidus|E|2|rumah sawah|Asia Tenggara, Jawa, Bali|belang hitam-putih|ular, kadal, tikus|±10|1,6 m||Aktif malam; gigitan bisa nyaris tanpa rasa sakit
+Welang|Bungarus fasciatus|E|2|sawah rumah|Asia Selatan & Tenggara|belang hitam-kuning|terutama ular|±12|2 m||Tubuhnya berpenampang segitiga
+Ular cabai besar|Calliophis bivirgata|E|2|hutan|Asia Tenggara|biru gelap, kepala & ekor merah|ular|belum pasti|1,8 m||Kelenjar bisanya sangat panjang
+Ular laut erabu|Laticauda colubrina|E|2|air|Pesisir Indo-Pasifik|biru-abu belang hitam|belut laut|±15|1,4 m||Naik ke darat untuk bertelur
+Black mamba|Dendroaspis polylepis|E|2|gurun|Afrika|abu-abu, zaitun; dalam mulut hitam|mamalia kecil, burung|±11|4 m||Salah satu ular tercepat
+Inland taipan|Oxyuranus microlepidotus|E|2|gurun|Australia tengah|cokelat; lebih gelap saat musim dingin|tikus|±15|2,5 m||Bisanya paling toksik di antara ular darat
+Ular karang timur|Micrurus fulvius|E|2|hutan|Amerika Serikat tenggara|merah, kuning, hitam|ular, kadal|±7|1,2 m||Sering ditiru ular tak berbisa
+Ular tanah|Calloselasma rhodostoma|V|2|sawah hutan|Jawa, Asia Tenggara|cokelat bercorak segitiga|tikus, katak|±15|1 m||Diam tersamar di daun kering sehingga mudah terinjak
+Bandotan puspo|Daboia siamensis|V|2|sawah gurun|Jawa Timur, Nusa Tenggara, Asia Tenggara|cokelat dengan bulatan gelap|tikus|±15|1,2 m||Melahirkan anak
+Gadung luwuk (bangkai laut)|Trimeresurus insularis|V|2|hutan rumah|Jawa Timur, Bali, Nusa Tenggara|hijau, biru, kuning|kadal, katak, tikus|±15|0,9 m||Ada bentuk biru yang terkenal dari Komodo
+Ular hijau ekor merah|Trimeresurus albolabris|V|2|hutan rumah|Asia Tenggara, Jawa|hijau, ekor merah|katak, kadal, tikus|±15|1 m||Punya lubang pendeteksi panas
+Derik punggung berlian|Crotalus atrox|V|2|gurun|AS & Meksiko|abu-cokelat, ekor belang|tikus, kelinci|±20|2 m||Derik bertambah ruas tiap ganti kulit
+Puff adder|Bitis arietans|V|2|gurun|Afrika & Arabia|cokelat-kuning bercorak V|mamalia, burung|±15|1,5 m||Mendesis keras saat terganggu
+Beludak gergaji|Echis carinatus|V|2|gurun|Timur Tengah–India|cokelat pasir|tikus, kadal, serangga|±15|0,8 m||Menggesek sisik untuk memberi peringatan
+Adder Eropa|Vipera berus|V|2|hutan|Eropa & Asia utara|abu, cokelat, hitam; garis zigzag|tikus, kadal|±15|0,9 m||Hidup sampai wilayah Lingkar Arktik
+Picung|Rhabdophis subminiatus|C|2|sawah|Asia Tenggara|hijau zaitun, leher merah|katak|±10|1,3 m||Dulu dikira aman, ternyata bisa fatal
+Boomslang|Dispholidus typus|C|2|hutan gurun|Afrika sub-Sahara|hijau, cokelat, hitam|bunglon, burung|±8|1,8 m||Matanya sangat besar
+Cincin emas|Boiga dendrophila|C|1|hutan|Asia Tenggara|hitam berkilau, cincin kuning|burung, kadal, tikus|±15|2,5 m|300–900|Berbisa ringan, taring di belakang
+Ular pucuk|Ahaetulla prasina|C|1|rumah hutan|Asia Tenggara|hijau, cokelat, kuning|kadal, katak|±10|2 m|50–200|Pupilnya horizontal
+Ular air kepala hitam|Homalopsis buccata|H|1|air sawah|Asia Tenggara|cokelat belang, kepala bertopeng|ikan, katak|±10|1,3 m|50–150|Berbisa ringan dan aktif malam
+Sanca kembang|Malayopython reticulatus|P|1|hutan sawah rumah|Asia Tenggara|cokelat-kuning; morf albino, platinum|tikus sampai babi hutan|±25|lebih dari 6 m|300–15000|Ular terpanjang di dunia
+Sanca bodo|Python bivittatus|P|1|sawah hutan|Asia Tenggara, Jawa|cokelat bercak gelap; albino kuning|mamalia, burung|±25|5 m||Dilindungi di Indonesia
+Anaconda hijau|Eunectes murinus|B|1|air hutan|Amerika Selatan|hijau zaitun bintik hitam|ikan, burung, kapibara, kaiman|±20|lebih dari 5 m||Ular terberat di dunia
+Ball python|Python regius|P|0|gurun hutan|Afrika Barat & Tengah|cokelat-hitam; ratusan morf|tikus|20–30|1,5 m|700–10000|Menggulung jadi bola saat takut
+Sanca hijau|Morelia viridis|P|0|hutan|Papua, Australia utara|hijau; anakan kuning atau merah|tikus, kadal|15–20|1,8 m||Dilindungi di Indonesia
+Boa constrictor|Boa imperator|B|0|hutan|Amerika Tengah & Kolombia|cokelat, merah di ekor; banyak morf|tikus, burung|20–30|3 m|2000–10000|Melahirkan anak
+Corn snake|Pantherophis guttatus|C|0|sawah hutan|Amerika Serikat|oranye, merah, albino, salju|tikus|15–20|1,5 m|800–4000|Favorit pemula
+King snake California|Lampropeltis californiae|C|0|gurun|AS barat|belang hitam/cokelat-putih|tikus, ular|15–20|1,2 m|1000–5000|Tahan terhadap bisa ular derik
+Hognose barat|Heterodon nasicus|C|1|gurun|Amerika Utara|cokelat pasir, albino|katak, tikus|15–18|0,9 m|2000–8000|Suka pura-pura mati; bisanya ringan
+Jali (koros)|Ptyas mucosa|C|0|sawah rumah|Asia|cokelat, zaitun, ekor bergaris|tikus, katak|±12|3 m|50–200|Pemburu tikus yang gesit
+Lanang sapi|Coelognathus radiatus|C|0|sawah rumah|Asia Tenggara|cokelat, garis hitam di depan|tikus|±15|2 m|100–300|Melebarkan leher saat terancam
+Ular tambang|Dendrelaphis pictus|C|0|rumah hutan|Asia Tenggara|cokelat perunggu, garis krem|katak, kadal|±8|1,2 m|50–150|Sangat lincah di pohon
+Ular genteng (rumah)|Lycodon capucinus|C|0|rumah|Asia Tenggara|cokelat dengan jaring pucat|cecak|±10|0,7 m|25–100|Sering muncul di atap
+Ular siput|Pareas carinatus|R|0|hutan sawah|Asia Tenggara|cokelat kekuningan|siput|belum pasti|0,6 m|50–150|Rahangnya khusus untuk menarik siput
+Ular pelangi|Xenopeltis unicolor|X|0|sawah rumah|Asia Tenggara|cokelat gelap berkilau pelangi|tikus, katak, ular|±12|1,3 m|100–350|Suka menggali tanah
+Ular kepala dua|Cylindrophis ruffus|Y|0|sawah|Asia Tenggara|hitam, perut belang, bawah ekor merah|belut, ular|belum pasti|0,9 m|50–150|Ekornya diangkat meniru kepala
+Ular karung|Acrochordus javanicus|A|0|air|Asia Tenggara|cokelat abu|ikan|±10|2,4 m|100–400|Kulitnya longgar dan kasar
+Ular kawat|Indotyphlops braminus|T|0|rumah|Hampir seluruh daerah tropis|hitam, cokelat|semut, rayap|belum pasti|17 cm||Semuanya betina, berkembang biak tanpa kawin`.split("\n").map(x=>x.split("|"));
+const C={merah:"#c8312b",biru:"#2468c9",hijau:"#3a9d4a",kuning:"#f0c020",hitam:"#222",putih:"#fff",cokelat:"#8a5a30",abu:"#8d949a",oranye:"#ee7b22",krem:"#e6d3a8",zaitun:"#7a7d35",ungu:"#7b4bb3"};
+function pic(c){const m=c.toLowerCase().match(/merah|biru|hijau|kuning|hitam|putih|cokelat|abu|oranye|krem|zaitun|ungu/g)||["cokelat"],a=C[m[0]],b=C[m[1]]||C.krem,p='d="M15 65C55 20 85 100 125 60S195 30 235 45" fill="none" stroke-linecap="round"';
+return `<svg viewBox="0 0 280 100" role="img" aria-label="Ilustrasi ular" style="display:block;width:100%;background:#cfdcc6;border-radius:8px;margin:4px 0"><path ${p} stroke="${a}" stroke-width="18"/><path ${p} stroke="${b}" stroke-width="14" stroke-dasharray="5 15"/><ellipse cx="243" cy="45" rx="18" ry="12" fill="${a}"/><circle cx="250" cy="41" r="3" fill="#fff"/><circle cx="251" cy="41" r="1.5" fill="#000"/><path d="M260 46h12l5-4m-5 4 5 4" stroke="#c8312b" stroke-width="2" fill="none"/></svg>`}
+const K=["Tidak berbahaya","Waspada","Berbisa & berbahaya"],$=i=>document.getElementById(i);
+const E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rows=a=>"<dl>"+a.map(([k,v])=>`<dt>${k}</dt><dd>${E(v)}</dd>`).join("")+"</dl>";
+function price(p,d){if(!p)return d=="2"?"Tidak disarankan dipelihara":"Tidak dicantumkan (dilindungi, liar, atau tak umum dijual)";
+const c=$("cur").value,r={IDR:1,USD:17000,MYR:4000}[c];return "± "+p.split("–").map(v=>new Intl.NumberFormat("id-ID",{style:"currency",currency:c,maximumFractionDigits:0}).format(v*1000/r)).join(" – ")}
+function draw(){const q=$("q").value.toLowerCase(),d=$("fd").value,h=$("fh").value;
+const L=D.filter(x=>(!d||x[3]==d)&&(!h||x[4].includes(h))&&x.join(" ").toLowerCase().includes(q)).sort((a,b)=>b[3]-a[3]);
+$("n").textContent=L.length+" jenis ditampilkan";
+$("list").innerHTML=L.map(x=>`<details><summary>${pic(x[6])}<b>${x[0]}</b> <span class="b d${x[3]}">${K[x[3]]}</span><br><small><i>${x[1]}</i></small></summary>`+rows([["Famili",F[x[2]]],["Habitat",x[4].split(" ").join(", ")+" · "+x[5]],["Warna",x[6]],["Makanan",x[7]],["Umur (perkiraan)",x[8]+(/\d/.test(x[8])?" tahun":"")],["Panjang maksimum",x[9]],["Harga",price(x[10],x[3])],["Fakta",x[11]]])+"</details>").join("")||"<p>Tidak ada. Coba tab “Cari jenis lain”.</p>"}
+["q","fd","fh","cur"].forEach(i=>$(i).oninput=()=>{if(i=="q")$("tabs").children[0].click();draw()});draw();
+$("s4").innerHTML="<p>Ular dengan sisik paling memikat. Foto dimuat dari Wikipedia dan iNaturalist (perlu internet).</p>"+[["Boa pelangi Brasil","Epicrates cenchria","oranye hitam","Sisiknya memantulkan kilau pelangi. Tidak berbisa."],["Ular pelangi","Xenopeltis unicolor","cokelat ungu","Cokelat gelap, berubah kemilau saat kena cahaya. Tidak berbisa."],["Sanca hijau","Morelia viridis","hijau putih","Hijau zamrud; anakannya kuning atau merah. Dilindungi."],["Gadung luwuk biru","Trimeresurus insularis","biru hijau","Biru menawan, tapi BERBISA. Jangan disentuh."],["Ular cabai besar","Calliophis bivirgata","biru merah","Biru gelap dan merah menyala. SANGAT BERBISA."],["Corn snake","Pantherophis guttatus","oranye merah","Corak cerah, jinak, tidak berbisa."]].map(([n,l,c,f])=>`<details open><summary><b>${n}</b> <small><i>${l}</i></small></summary>${pic(c)}${f}</details>`).join("");
+$("s1").innerHTML="<p>Semua ular termasuk subordo Serpentes. Famili utamanya:</p>"+`Colubridae|famili terbesar; kebanyakan tak berbahaya
+Dipsadidae|ular Amerika yang beragam
+Natricidae|ular air dan picung
+Elapidae|kobra, mamba, taipan, ular laut; berbisa
+Viperidae|beludak dan derik; berbisa
+Lamprophiidae|ular rumah Afrika
+Atractaspididae|beludak penggali Afrika
+Psammophiidae|ular pasir
+Pseudaspididae|ular tikus tanah Afrika
+Pseudoxyrhophiidae|ular Madagaskar
+Homalopsidae|ular air Asia
+Pareidae|pemakan siput
+Xenodermidae|ular naga sisik kasar
+Pythonidae|sanca
+Boidae|boa dan anaconda
+Loxocemidae|sanca Meksiko
+Xenopeltidae|ular pelangi
+Uropeltidae|ular ekor perisai
+Cylindrophiidae|ular kepala dua
+Anomochilidae|ular pipa kerdil
+Aniliidae|ular pipa merah
+Tropidophiidae|boa kerdil
+Bolyeriidae|boa Pulau Round
+Xenophidiidae|boa berduri, sangat langka
+Acrochordidae|ular karung
+Typhlopidae|ular buta
+Leptotyphlopidae|ular benang
+Anomalepididae|ular buta fajar
+Gerrhopilidae|ular buta India–Papua
+Xenotyphlopidae|ular buta Madagaskar`.split("\n").map(x=>{const[a,b]=x.split("|");return `<details><summary><b>${a}</b></summary>${b}</details>`}).join("");
+["Jenis ular","Famili","Cari jenis lain","Keselamatan","Sisik indah"].forEach((t,i,a)=>{const b=document.createElement("button");b.textContent=t;b.className=i?"":"on";b.onclick=()=>{a.forEach((_,j)=>$("s"+j).hidden=i!=j);[...$("tabs").children].forEach(c=>c.className=c==b?"on":"")};$("tabs").append(b)});
+$("go").onclick=async()=>{const v=$("ask").value.trim();if(!v)return;const o=$("ans");o.textContent="Mencari…";$("go").disabled=true;
+try{const s=window.claude&&await claude.use("sample");if(!s){o.textContent="Fitur tanya Claude tidak tersedia di tampilan ini.";return}
+const r=await s.json(`Jelaskan ular "${v}" dalam bahasa Indonesia sederhana. Balas hanya JSON objek datar berisi string, dengan kunci: Nama, Nama ilmiah, Famili, Tingkat bahaya, Habitat dan wilayah, Warna, Makanan, Umur, Panjang, Perkiraan harga rupiah, Fakta. Jika bukan ular atau tidak yakin, katakan jujur. Jangan mengarang.`);
+o.innerHTML="<details open><summary><b>Hasil dari AI (cek ulang)</b></summary>"+rows(Object.entries(r).map(([k,x])=>[E(k),x]))+"</details>"}
+catch(e){o.textContent="Gagal mengambil info. Coba lagi nanti."}finally{$("go").disabled=false}};
+</script><script>
+Object.assign(F,{D:"Dipsadidae",N:"Natricidae",L:"Lamprophiidae"});
+`Kobra India|Naja naja|E|2|sawah rumah|Asia Selatan|cokelat, hitam|tikus, katak|2 m
+Kobra Tiongkok|Naja atra|E|2|sawah|Tiongkok, Taiwan|hitam, abu|tikus, katak|1,5 m
+Kobra Mesir|Naja haje|E|2|gurun|Afrika utara|cokelat|kodok, mamalia|2 m
+Kobra tanjung|Naja nivea|E|2|gurun|Afrika selatan|kuning, cokelat|tikus, ular|1,6 m
+Kobra penyembur merah|Naja pallida|E|2|gurun|Afrika timur|oranye, hitam|kodok|1,2 m
+Rinkhals|Hemachatus haemachatus|E|2|gurun|Afrika selatan|hitam, putih|kodok|1,2 m
+Mamba hijau timur|Dendroaspis angusticeps|E|2|hutan|Afrika timur|hijau|burung, tikus|2 m
+Taipan pesisir|Oxyuranus scutellatus|E|2|sawah hutan|Australia, Papua|cokelat|mamalia|2,5 m
+Cokelat timur|Pseudonaja textilis|E|2|sawah rumah|Australia, Papua|cokelat, oranye|tikus|2 m
+Ular harimau|Notechis scutatus|E|2|air sawah|Australia selatan|hitam, kuning|katak|1,5 m
+Death adder|Acanthophis antarcticus|E|2|hutan|Australia|cokelat, abu|kadal, mamalia|1 m
+Mulga|Pseudechis australis|E|2|gurun|Australia|cokelat|reptil, mamalia|2,5 m
+Ular karang Arizona|Micruroides euryxanthus|E|2|gurun|AS, Meksiko|merah, hitam|ular kecil|0,6 m
+Weling India|Bungarus caeruleus|E|2|sawah rumah|Asia Selatan|hitam, putih|ular, tikus|1,5 m
+Ular laut perut kuning|Hydrophis platurus|E|2|air|Samudra Hindia & Pasifik|hitam, kuning|ikan|0,9 m
+Russell's viper|Daboia russelii|V|2|sawah|Asia Selatan|cokelat|tikus|1,5 m
+Gaboon viper|Bitis gabonica|V|2|hutan|Afrika tengah|cokelat, krem|mamalia|1,7 m
+Badak viper|Bitis nasicornis|V|2|hutan air|Afrika tengah|biru, hijau|mamalia, ikan|1,2 m
+Beludak bertanduk|Cerastes cerastes|V|2|gurun|Afrika utara|krem|kadal, tikus|0,7 m
+Ular kapas|Agkistrodon piscivorus|V|2|air|AS tenggara|hitam, cokelat|ikan, katak|1,2 m
+Copperhead|Agkistrodon contortrix|V|2|hutan|AS timur|cokelat, oranye|tikus|1 m
+Derik kayu|Crotalus horridus|V|2|hutan|AS timur|abu, hitam|tikus|1,5 m
+Derik Mojave|Crotalus scutulatus|V|2|gurun|AS, Meksiko|cokelat, zaitun|tikus|1,2 m
+Fer-de-lance|Bothrops asper|V|2|hutan sawah|Amerika Tengah|cokelat, krem|tikus, katak|2 m
+Bushmaster|Lachesis muta|V|2|hutan|Amerika Selatan|oranye, hitam|mamalia|3 m
+Beludak hidung tanduk|Vipera ammodytes|V|2|hutan|Eropa tenggara|abu, hitam|tikus, kadal|0,9 m
+Mamushi|Gloydius blomhoffii|V|2|sawah hutan|Jepang|cokelat|tikus, katak|0,7 m
+Viper Wagler|Tropidolaemus wagleri|V|2|hutan|Asia Tenggara|hijau, kuning|burung, tikus|1 m
+Habu|Protobothrops flavoviridis|V|2|hutan rumah|Kepulauan Ryukyu|kuning, hijau|tikus|2 m
+Ular ranting|Thelotornis capensis|C|2|hutan|Afrika|abu, cokelat|kadal|1,4 m
+Pucuk India|Ahaetulla nasuta|C|1|hutan|India, Sri Lanka|hijau|kadal|1,5 m
+Ular terbang|Chrysopelea paradisi|C|1|hutan rumah|Asia Tenggara|hitam, hijau|kadal|1,2 m
+Ular kucing|Boiga multomaculata|C|1|hutan|Asia Tenggara|abu, cokelat|kadal|1 m
+Rumput hijau|Opheodrys aestivus|C|0|sawah|AS|hijau|serangga|0,8 m
+Indigo timur|Drymarchon couperi|C|0|hutan|AS tenggara|hitam, biru|ular, tikus|2,5 m
+Milk snake|Lampropeltis triangulum|C|0|hutan|Amerika Utara|merah, hitam|tikus, kadal|1 m
+Gopher snake|Pituophis catenifer|C|0|sawah gurun|Amerika Utara|kuning, cokelat|tikus|2 m
+Racer|Coluber constrictor|C|0|sawah|Amerika Utara|hitam, biru|serangga, tikus|1,5 m
+Rat snake timur|Pantherophis alleghaniensis|C|0|hutan rumah|AS timur|hitam|tikus, burung|1,8 m
+Ular Aesculapius|Zamenis longissimus|C|0|hutan|Eropa|zaitun, cokelat|tikus|1,8 m
+Beauty snake|Elaphe taeniura|C|0|hutan rumah|Asia|kuning, hitam|tikus, kelelawar|2 m
+Sapi merah|Oreocryptophis porphyraceus|C|0|hutan|Asia|merah, hitam|tikus|1 m
+Pemakan telur Afrika|Dasypeltis scabra|C|0|gurun hutan|Afrika|abu, cokelat|telur burung|0,9 m
+Garter snake|Thamnophis sirtalis|N|0|air sawah|Amerika Utara|hitam, kuning|katak, cacing|1 m
+Ular rumput Eropa|Natrix natrix|N|0|air|Eropa|zaitun, kuning|katak|1,5 m
+Ular air segitiga|Xenochrophis trianguligerus|N|0|air|Asia Tenggara|hitam, oranye|katak, ikan|1,2 m
+Mussurana|Clelia clelia|D|1|hutan|Amerika Latin|hitam, biru|ular|2,4 m
+Karang palsu|Erythrolamprus aesculapii|D|1|hutan|Amerika Selatan|merah, hitam|ular|0,9 m
+Ular rumah Afrika|Boaedon capensis|L|0|rumah|Afrika selatan|cokelat, krem|tikus|0,9 m
+Sanca karpet|Morelia spilota|P|0|hutan rumah|Australia, Papua|cokelat, kuning|mamalia, burung|3 m
+Sanca Children|Antaresia childreni|P|0|gurun|Australia utara|cokelat|kadal, tikus|1 m
+Sanca darah|Python brongersmai|P|1|sawah air|Sumatra, Malaysia|merah, cokelat|tikus|2 m
+Sanca batu Afrika|Python sebae|P|1|gurun air|Afrika|cokelat, zaitun|mamalia|5 m
+Sanca batu India|Python molurus|P|1|hutan sawah|Asia Selatan|cokelat, krem|mamalia|4 m
+Sanca kepala hitam|Aspidites melanocephalus|P|0|gurun|Australia utara|hitam, krem|reptil|2,5 m
+Boa zamrud|Corallus caninus|B|0|hutan|Amazon|hijau, putih|tikus, burung|1,8 m
+Boa pelangi|Epicrates cenchria|B|0|hutan|Amerika Selatan|oranye, hitam|tikus, burung|2 m
+Boa pasir Kenya|Eryx colubrinus|B|0|gurun|Afrika timur|oranye, cokelat|tikus|0,7 m
+Rubber boa|Charina bottae|B|0|hutan|Amerika Utara barat|cokelat, zaitun|anak tikus|0,7 m
+Boa pohon Amazon|Corallus hortulana|B|0|hutan|Amerika Selatan|oranye, abu|burung, tikus|2 m`.split("\n").forEach(r=>{const a=r.split("|");D.push([...a.slice(0,8),"belum dicantumkan",a[8],"",""])});
+const S={
+"Ophiophagus hannah":"Namanya raja, dan menunya memang ular lain, termasuk kobra. Saat terancam ia bisa mengangkat bagian depan tubuhnya tinggi sambil mengeluarkan geraman rendah. Induk betina mengumpulkan daun dengan lilitan tubuhnya menjadi sarang, lalu menjaga telurnya. Meski ditakuti, ia biasanya lebih memilih menghindari manusia.",
+"Naja sputatrix":"Kobra ini sering mengikuti tikus ke sawah dan permukiman. Kalau terdesak, lehernya melebar dan ia bisa menyemprotkan bisa ke arah mata. Semburan itu alat bela diri, sedangkan untuk berburu ia menggigit.",
+"Bungarus candidus":"Siang hari weling cenderung pendiam, sehingga orang mengira ia jinak. Malam hari ia aktif mencari mangsa dan kadang masuk rumah. Gigitannya bisa terasa ringan, padahal bisanya menyerang saraf dan dapat menghentikan napas beberapa jam kemudian.",
+"Calloselasma rhodostoma":"Ular tanah tidak banyak bergerak. Coraknya menyatu dengan daun kering, lalu ia menunggu mangsa lewat. Karena itu petani dan pekebun yang tidak memakai sepatu bot sering menjadi korban.",
+"Malayopython reticulatus":"Sanca kembang tidak punya bisa. Ia menggigit untuk memegang mangsa, lalu melilitnya. Coraknya yang seperti jaring menyamarkannya di lantai hutan. Ia perenang andal dan juga bisa hidup di selokan kota.",
+"Python regius":"Di alam Afrika ia sering berlindung di liang. Saat takut, kepalanya disembunyikan di tengah gulungan tubuh. Sifat tenang dan ukurannya yang sedang membuatnya populer sebagai peliharaan."};
+const det=document.createElement("section");det.id="det";det.hidden=true;document.querySelector("main").append(det);
+function show(x){const h=x[4].split(" ").join(", ");
+const bahaya=["Ular ini umumnya tidak berbahaya bagi manusia, tetapi tetap bisa menggigit kalau diganggu.","Perlu diwaspadai: bisanya ringan atau tubuhnya besar dan kuat. Jangan dipegang tanpa pendamping ahli.","Ular ini berbisa dan berbahaya. Jauhi, dan kalau tergigit segera ke IGD atau hubungi 119."][x[3]];
+det.innerHTML=`<button id="back">← Kembali</button><details open><summary><b>${x[0]}</b> <span class="b d${x[3]}">${K[x[3]]}</span><br><small><i>${x[1]}</i></small></summary>${pic(x[6])}<h2>Cerita</h2><p>${x[0]} (<i>${x[1]}</i>) termasuk famili ${F[x[2]]}. Wilayah hidupnya ${x[5]}, dengan habitat ${h}. Warnanya ${x[6]}.</p><p>${S[x[1]]||""}</p>${x[11]?`<p>${x[11]}.</p>`:""}<p>Makanannya ${x[7]}. ${/\d/.test(x[9])?"Panjangnya dapat mencapai "+x[9]+".":""}</p><p>${bahaya}</p>`+rows([["Umur",x[8]],["Harga",price(x[10],x[3])]])+`<button id="more">Cerita lebih panjang (AI)</button><p id="story" style="white-space:pre-wrap"></p></details>`;
+det.querySelector("summary").onclick=e=>e.preventDefault();
+$("s0").hidden=true;det.hidden=false;scrollTo(0,0);
+$("back").onclick=()=>{det.hidden=true;$("s0").hidden=false};
+$("more").onclick=async()=>{const o=$("story"),b=$("more");o.textContent="Menulis…";b.disabled=true;
+try{const s=window.claude&&await claude.use("sample");if(!s){o.textContent="Cerita AI hanya tersedia di versi online.";return}
+await s(`Tulis penjelasan bergaya cerita, sekitar 4 paragraf, bahasa Indonesia sederhana, teks biasa, tentang ular ${x[0]} (${x[1]}). Hanya fakta yang kamu yakini.`,{onText:({text})=>o.textContent=text})}
+catch(e){o.textContent="Gagal. Coba lagi nanti."}finally{b.disabled=false}}}
+$("list").addEventListener("click",e=>{const s=e.target.closest("summary");if(!s)return;e.preventDefault();const n=s.querySelector("i").textContent;show(D.find(x=>x[1]==n))});
+$("tabs").addEventListener("click",()=>det.hidden=true);
+draw();
+</script><script>
+Object.assign(F,{M:"Leptotyphlopidae (ular benang)",U:"Uropeltidae",Q:"Tropidophiidae"});
+`Naja|Kobra|E|2|sawah gurun|Afrika & Asia|tikus, katak|kaouthia oxiana philippinensis samarensis siamensis sagittifera mandalayensis mossambica nigricollis nigricincta annulifera anchietae melanoleuca ashei katiensis nubiae senegalensis
+Bungarus|Weling|E|2|hutan sawah|Asia|ular, kadal|multicinctus flaviceps niger sindanus walli lividus ceylonicus
+Micrurus|Ular karang|E|2|hutan|Amerika|ular, kadal|tener nigrocinctus corallinus lemniscatus surinamensis frontalis altirostris mipartitus dumerilii diastema distans alleni spixii
+Dendroaspis|Mamba|E|2|hutan gurun|Afrika|burung, mamalia|viridis jamesoni
+Pseudonaja|Ular cokelat|E|2|sawah gurun|Australia|tikus, kadal|affinis nuchalis mengdeni inframacula guttata modesta
+Pseudechis|Ular hitam|E|2|sawah hutan|Australia & Papua|katak, mamalia|porphyriacus guttatus butleri colletti papuanus
+Acanthophis|Death adder|E|2|hutan gurun|Australia & Papua|kadal, mamalia|laevis praelongus pyrrhus rugosus wellsi
+Hydrophis|Ular laut|E|2|air|Samudra Hindia & Pasifik|ikan, belut|curtus schistosus cyanocinctus spiralis ornatus melanocephalus elegans stokesii fasciatus
+Laticauda|Ular laut darat|E|2|air|Indo-Pasifik|belut|laticaudata semifasciata saintgironsi
+Aspidelaps|Kobra hidung perisai|E|2|gurun|Afrika selatan|kadal, tikus|lubricus scutatus
+Crotalus|Ular derik|V|2|gurun hutan|Amerika|tikus, kadal|adamanteus cerastes durissus helleri oreganus viridis molossus lepidus mitchellii pyrrhus ruber simus tigris tortugensis basiliscus enyo pricei willardi triseriatus polystictus intermedius vegrandis catalinensis
+Sistrurus|Derik kerdil|V|2|sawah|Amerika Utara|tikus, katak|catenatus miliarius tergeminus
+Bothrops|Lancehead|V|2|hutan|Amerika Selatan & Tengah|tikus, katak|atrox jararaca jararacussu alternatus moojeni insularis neuwiedi leucurus bilineatus taeniatus brazili erythromelas lanceolatus caribbaeus asper
+Bothriechis|Beludak pohon|V|2|hutan|Amerika Tengah|katak, burung|schlegelii lateralis nigroviridis aurifer marchi
+Porthidium|Beludak hidung babi|V|2|hutan|Amerika Tengah|kadal, tikus|nasutum ophryomegas lansbergii dunni
+Agkistrodon|Moccasin|V|2|hutan air|Amerika Utara|tikus, ikan|bilineatus taylori conanti
+Trimeresurus|Bangkai laut|V|2|hutan|Asia|katak, kadal|stejnegeri popeorum puniceus borneensis hageni gramineus malabaricus trigonocephalus macrops purpureomaculatus erythrurus vogeli sumatranus brongersmai andalasensis flavomaculatus venustus
+Gloydius|Mamushi|V|2|sawah hutan|Asia|tikus, katak|brevicaudus halys intermedius ussuriensis shedaoensis
+Vipera|Adder|V|2|hutan gurun|Eropa & Asia Barat|tikus, kadal|aspis latastei ursinii seoanei kaznakovi
+Macrovipera|Beludak besar|V|2|gurun|Afrika Utara & Asia Barat|tikus, burung|lebetinus schweizeri
+Bitis|Beludak Afrika|V|2|gurun hutan|Afrika|mamalia, kadal|atropos caudalis cornuta peringueyi xeropaga schneideri rubida inornata
+Echis|Beludak gergaji|V|2|gurun|Afrika & Asia|kadal, serangga|coloratus ocellatus pyramidum leucogaster
+Atheris|Beludak semak|V|2|hutan|Afrika|katak, tikus|squamigera chlorechis ceratophora hispida nitschei desaixi
+Causus|Night adder|V|2|sawah|Afrika|katak|rhombeatus maculatus resimus defilippii
+Boiga|Ular kucing|C|1|hutan|Asia & Australia|burung, kadal|irregularis cynodon drapiezii jaspidea nigriceps trigonata cyanea forsteni ceylonensis kraepelini
+Ahaetulla|Ular pucuk|C|1|hutan|Asia|kadal, katak|fronticincta pulverulenta mycterizans fasciolata
+Chrysopelea|Ular terbang|C|1|hutan|Asia Tenggara & Selatan|kadal|ornata pelias taprobanica rhodopleuron
+Dendrelaphis|Ular tambang|C|0|hutan rumah|Asia & Australia|katak, kadal|formosus caudolineatus punctulatus calligaster tristis cyanochloris striatus haasi
+Lycodon|Ular genteng|C|0|hutan rumah|Asia|cecak, kadal|aulicus subcinctus albofuscus effraenis ruhstrati jara laoensis rufozonatus striatus travancoricus
+Oligodon|Ular kukri|C|0|sawah hutan|Asia|telur reptil|octolineatus purpurascens signatus arnensis taeniolatus cyclurus fasciolatus formosanus chinensis bitorquatus
+Coelognathus|Ular tikus Asia|C|0|sawah|Asia|tikus|flavolineatus helena subradiatus erythrurus
+Gonyosoma|Ular tikus pohon|C|0|hutan|Asia|burung, tikus|oxycephalum frenatum prasinum boulengeri jansenii margaritatum
+Elaphe|Ular tikus|C|0|hutan sawah|Asia & Eropa|tikus, burung|carinata climacophora dione quatuorlineata quadrivirgata schrenckii sauromates bimaculata
+Pantherophis|Rat snake|C|0|hutan sawah|Amerika Utara|tikus|obsoletus spiloides vulpinus emoryi ramspotti bairdi
+Lampropeltis|King snake|C|0|hutan gurun|Amerika|tikus, ular|getula holbrooki splendida nigra alterna mexicana pyromelana zonata elapsoides calligaster polyzona
+Pituophis|Gopher snake|C|0|gurun sawah|Amerika Utara|tikus|melanoleucus ruthveni deppei lineaticollis
+Coluber|Racer|C|0|sawah|Amerika Utara|tikus, serangga|flagellum taeniatus lateralis schotti
+Hierophis|Ular cambuk Eropa|C|0|sawah hutan|Eropa|kadal, tikus|viridiflavus gemonensis
+Dolichophis|Ular cambuk besar|C|0|sawah|Eropa & Asia Barat|tikus, kadal|caspius jugularis schmidti
+Platyceps|Racer gurun|C|0|gurun|Afrika & Asia|kadal|najadum collaris rhodorachis karelini ventromaculatus rogersi
+Philothamnus|Ular hijau Afrika|C|0|hutan|Afrika|katak|semivariegatus irregularis natalensis hoplogaster angolensis
+Sibynophis|Ular gigi banyak|C|0|hutan|Asia|kadal|chinensis collaris geminatus melanocephalus
+Thamnophis|Garter snake|N|0|air sawah|Amerika|katak, ikan|elegans marcianus proximus radix ordinoides saurita cyrtopsis eques butleri brachystoma atratus couchii hammondii gigas
+Nerodia|Ular air Amerika|N|0|air|Amerika Utara|ikan, katak|sipedon fasciata rhombifer erythrogaster taxispilota cyclopion floridana clarkii
+Natrix|Ular rumput|N|0|air|Eropa|katak, ikan|tessellata maura helvetica
+Rhabdophis|Picung|N|2|sawah hutan|Asia|katak|tigrinus chrysargos himalayanus nuchalis plumbicolor
+Fowlea|Ular air Asia|N|0|air sawah|Asia|ikan, katak|piscator flavipunctatus asperrimus punctulatus
+Hypsiscopus|Ular air polos|H|1|air|Asia|ikan|plumbea matannensis
+Enhydris|Ular lumpur|H|1|air|Asia|ikan, katak|enhydris longicauda subtaeniata jagorii
+Leptodeira|Ular mata kucing|D|1|hutan|Amerika Latin|katak|annulata septentrionalis maculata frenata nigrofasciata
+Philodryas|Racer hijau Amerika|D|1|hutan sawah|Amerika Selatan|kadal, tikus|olfersii patagoniensis baroni viridissima nattereri
+Erythrolamprus|Ular tanah Amerika|D|1|hutan|Amerika Selatan|katak|poecilogyrus miliaris reginae typhlus epinephelus bizona
+Atractus|Ular tanah kecil|D|0|hutan|Amerika Selatan|cacing|badius major elaps reticulatus torquatus
+Dipsas|Pemakan siput Amerika|D|0|hutan|Amerika Latin|siput|indica catesbyi mikanii pavonina
+Heterodon|Hognose|D|1|gurun hutan|Amerika Utara|katak|platirhinos simus kennerlyi
+Pareas|Ular siput|R|0|hutan|Asia|siput|margaritophorus hamptoni formosensis monticola iwasakii
+Psammophis|Ular pasir|L|1|gurun|Afrika & Asia|kadal|sibilans schokari subtaeniatus mossambicus phillipsi condanarus
+Lamprophis|Ular rumah|L|0|rumah hutan|Afrika|tikus, kadal|aurora fuscus guttatus
+Python|Sanca|P|1|hutan sawah|Afrika & Asia|mamalia, burung|breitensteini curtus kyaiktiyo anchietae natalensis
+Morelia|Sanca pohon|P|0|hutan|Australia & Papua|mamalia, burung|bredli carinata
+Liasis|Sanca air|P|0|air hutan|Australia, Papua, Nusa Tenggara|mamalia, burung|fuscus mackloti olivaceus
+Simalia|Sanca besar|P|1|hutan|Maluku, Papua, Australia|mamalia, burung|amethistina boeleni kinghorni tracyae clastolepis nauta oenpelliensis
+Leiopython|Sanca bibir putih|P|0|hutan|Papua|mamalia|albertisii fredparkeri
+Antaresia|Sanca kecil|P|0|gurun hutan|Australia|kadal, tikus|maculosa stimsoni perthensis
+Boa|Boa|B|0|hutan|Amerika|mamalia, burung|constrictor nebulosa orophias sigma
+Eunectes|Anaconda|B|1|air|Amerika Selatan|ikan, mamalia|notaeus beniensis deschauenseei
+Corallus|Boa pohon|B|0|hutan|Amerika Latin|burung, tikus|batesii annulatus cookii grenadensis ruschenbergerii
+Chilabothrus|Boa Karibia|B|0|hutan|Karibia|burung, kelelawar|angulifer inornatus subflavus striatus fordii gracilis exsul monensis chrysogaster
+Eryx|Boa pasir|B|0|gurun|Afrika & Asia|tikus, kadal|jaculus johnii conicus miliaris tataricus jayakari
+Candoia|Boa Pasifik|B|0|hutan|Maluku, Papua, Pasifik|kadal, katak|aspera carinata bibroni paulsoni
+Typhlops|Ular buta|T|0|rumah hutan|Karibia|semut, rayap|jamaicensis lumbricalis pusillus
+Myriopholis|Ular benang|M|0|gurun|Afrika & Asia|semut, rayap|macrorhyncha longicauda
+Rena|Ular benang Amerika|M|0|gurun|Amerika|semut, rayap|dulcis humilis
+Uropeltis|Ular ekor perisai|U|0|hutan|India & Sri Lanka|cacing|ocellata ceylanica macrolepis melanogaster
+Tropidophis|Boa kerdil|Q|0|hutan|Karibia|katak, kadal|melanurus haetianus canus pardalis`.split("\n").forEach(r=>{const a=r.split("|");a[7].split(" ").forEach(e=>{const s=a[0]+" "+e;if(!D.some(x=>x[1]==s))D.push([a[1]+" "+e,s,a[2],+a[3]+"",a[4],a[5],"belum dicantumkan",a[6],"belum dicantumkan","belum dicantumkan","","Data singkat: tingkat bahaya, habitat, dan makanan ditulis menurut kelompok genusnya"])})});
+draw();
+</script>
+<script>
+const cache={};
+const get=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject());
+async function find(n){
+const t=n.replace(/ /g,"_");
+try{const w=await get("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t));
+if(w.thumbnail)return{u:w.thumbnail.source,l:"https://en.wikipedia.org/wiki/"+encodeURIComponent(t),c:"Wikipedia"}}catch(e){}
+const r=await get("https://api.inaturalist.org/v1/taxa?per_page=5&q="+encodeURIComponent(n));
+const x=r.results.find(a=>a.default_photo&&(a.name.toLowerCase()==n.toLowerCase()||(a.matched_term||"").toLowerCase()==n.toLowerCase()));
+return x?{u:x.default_photo.medium_url,l:"https://www.inaturalist.org/taxa/"+Number(x.id),c:"iNaturalist, "+x.default_photo.attribution}:null}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:"300px"});
+function photos(){document.querySelectorAll("#list details,#s4 details,#det details").forEach(d=>io.observe(d))}
+async function load(d){
+const i=d.querySelector("summary i"),v=d.querySelector("summary svg")||d.querySelector("svg");if(!i||!v)return;
+const n=i.textContent,note=document.createElement("small");note.style.display="block";note.textContent="Memuat foto…";v.after(note);
+try{cache[n]=cache[n]||find(n);const f=await cache[n];
+if(!f||!f.u.startsWith("https://")){note.textContent="Foto belum ditemukan (gambar ini ilustrasi)";return}
+const img=new Image();img.alt=n;img.style.cssText="display:block;width:100%;height:220px;object-fit:cover;border-radius:8px;margin:4px 0";
+img.onload=()=>{const a=document.createElement("a");a.href=f.l;a.textContent="Foto: "+f.c;a.style.color="var(--m)";note.textContent="";note.append(a);v.replaceWith(img)};
+img.onerror=()=>note.textContent="Foto gagal dimuat (cek internet)";img.src=f.u}
+catch(e){delete cache[n];note.textContent="Foto gagal dimuat (cek internet)"}}
+["list","det"].forEach(k=>new MutationObserver(photos).observe(document.getElementById(k),{childList:true}));photos();
+</script></body></html>
